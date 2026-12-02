@@ -21,7 +21,9 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Crearea validatorului UTF-8 pentru fișierele text din manifest
 - [x] Rularea cu succes a validatorului de texte în Windows (manifest gol: 0 fișiere, 0 avertismente)
 - [x] Documentarea regulilor de verificare a surselor și licențelor în `texts/SOURCES.md`
+- [x] Identificarea unei surse istorice candidate și înregistrarea ei cu statut neaprobat
 - [ ] Verificarea textelor reale, a diacriticelor și a provenienței/licențelor
+- [ ] Confirmarea statutului juridic în România/UE pentru primul pasaj ales
 - [ ] Adăugarea primelor materiale reale după verificarea surselor și a drepturilor de utilizare
 
 ## Etapa 3 — Calitatea audio
@@ -41,7 +43,7 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 
 **Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și ambii validatori sunt pregătiți. Validatorul manifestului și validatorul textelor au fost rulate cu succes în mediul Windows. Ultimul rezultat: `Verificare texte reușită: 0 fișier(e) UTF-8 citit(e), 0 avertisment(e).` Acest rezultat confirmă rularea corectă pe un catalog încă gol; nu reprezintă verificarea unor texte reale.
 
-Am adăugat `texts/SOURCES.md`, registrul care descrie ce informații despre autor, traducător, ediție, sursă, licență și permisiuni trebuie verificate înainte de includerea unui material. `texts/README.md` trimite acum la acest registru. Niciun text nu a fost declarat liber de drepturi fără dovezi.
+Am adăugat `texts/SOURCES.md`, registrul care descrie verificările de autor, traducător, ediție, sursă, licență și permisiuni. Am înregistrat ca sursă candidat cartea `Cantorul și Apostolul creștin` (Detroit, 1918), catalogată și digitizată de Library of Congress. Biblioteca declară cartea în domeniul public pentru colecția sa, dar acest lucru nu confirmă automat statutul fiecărui text în România/UE. Sursa este marcată explicit **NEAPROBATĂ**; nu am copiat pasaje și nu am adăugat materiale în manifest.
 
 Manifestul `audio/manifest.json` pornește intenționat cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`, iar validatorii în `scripts/validate_manifest.py` și `scripts/validate_texts.py`.
 
@@ -49,4 +51,4 @@ Manifestul `audio/manifest.json` pornește intenționat cu zero materiale, pentr
 
 **Generator:** `scripts/generate.ps1` folosește `--input-file` și `--output-file`, evitând transmiterea textului prin conducta PowerShell. Verifică mediul Python, modelul, configurația, executabilul Piper, textul de intrare și fișierul WAV rezultat.
 
-**Următorul pas imediat:** identificarea unui prim text-sursă cu drept de reutilizare clar, apoi verificarea conținutului și înregistrarea provenienței/licenței înainte de generarea audio.
+**Următorul pas imediat:** verificarea conținutului și a statutului juridic al unui pasaj concret din sursa candidat, înainte de transcrierea în fișier și generarea audio.
