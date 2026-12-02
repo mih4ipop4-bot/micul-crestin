@@ -21,7 +21,7 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Adăugarea rugăciunii „Tatăl nostru” ca fișier text și intrare draft în manifest
 - [ ] Verificarea textului exact, a diacriticelor și a provenienței/licenței
 - [ ] Confirmarea statutului juridic în România/UE pentru formularea românească
-- [ ] Generarea și verificarea fișierului audio
+- [x] Generarea fișierului audio cu Liana High și verificarea tehnică WAV (35,25 s; 22050 Hz; mono; 16-bit)
 - [ ] Aprobarea materialului pentru distribuire
 
 ## Etapa 3 — Calitatea audio
@@ -41,8 +41,8 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 
 **Etapa 2 — ÎN LUCRU:** catalogul și validatorii sunt pregătiți. „Tatăl nostru” rămâne în starea `draft`; drepturile asupra formulării românești nu sunt confirmate, deci nu este aprobat pentru distribuire.
 
-**Etapa 3 — ÎN LUCRU:** utilizatorul a ascultat Liana High și a confirmat că sună bine. Profilul de probă pentru rugăciune: `--length-scale 1.30 --sentence-silence 0.8`. Scriptul a fost extins pentru a selecta explicit vocea și ritmul; urmează testarea locală și verificarea tehnică a fișierului WAV final.
+**Etapa 3 — ÎN LUCRU:** utilizatorul a ascultat Liana High și a confirmat că sună bine. Profilul de probă pentru rugăciune: `--length-scale 1.30 --sentence-silence 0.8`. Scriptul a fost extins pentru a selecta explicit vocea și ritmul; testul local prin script a reușit; WAV-ul are 35,25 s, 22050 Hz, mono, 16-bit. Fișierul este încă doar local și trebuie adăugat în repository.
 
 Cartea „Cantorul și Apostolul creștin” (Detroit, 1918) rămâne o sursă istorică doar candidată, neaprobată pentru utilizare.
 
-**Următorul pas imediat:** descarcă noul `scripts/generate.ps1`, generează fișierul cu Liana High prin scriptul comun și verifică metadatele WAV.
+**Următorul pas imediat:** arhivarea fișierului `audio/files/tatal_nostru.wav` în repository. Materialul rămâne `draft` până la verificarea provenienței/licenței textului.
