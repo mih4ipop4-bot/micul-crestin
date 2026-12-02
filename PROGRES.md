@@ -8,7 +8,8 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Corectarea apelului CLI Piper: configurația `.onnx.json` este păstrată lângă model și încărcată automat
 - [x] Testarea manuală a generării WAV cu `--input-file`, inclusiv text românesc lung și diacritice
 - [x] Testarea scriptului `generate.ps1` actualizat pe Windows 11
-- [ ] Verificarea tehnică a fișierului WAV rezultat prin script (durată, rată de eșantionare și canale)
+- [x] Verificarea tehnică a fișierului WAV rezultat prin script: durată, rată de eșantionare, canale și adâncime
+- [x] Confirmarea auditivă a pronunției și redării corecte
 
 ## Etapa 2 — Organizarea conținutului educativ
 - [ ] Stabilirea categoriilor de texte (rugăciuni, povestiri, lecții, cântece)
@@ -27,10 +28,10 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [ ] Verificarea licențelor modelului și ale materialelor înainte de distribuire
 
 ## Starea curentă
-**În lucru:** Etapa 1 — verificarea tehnică finală a fișierului WAV generat prin script.
+**Etapa 1 — FINALIZATĂ.**
 
-**Ultima modificare:** `scripts/generate.ps1` folosește `--input-file` și `--output-file`, evitând transmiterea textului prin conducta PowerShell. Scriptul verifică mediul Python, modelul, configurația, executabilul Piper, textul de intrare și fișierul WAV rezultat.
+**Etapa următoare:** Etapa 2 — organizarea conținutului educativ. Depozitul are în prezent texte de test și un director `texts/`; materialele reale vor fi organizate pe categorii, apoi vor primi metadate consecvente.
 
-**Verificări efectuate:** Piper 1.8.0 a generat manual fișiere WAV pentru un test de diacritice și pentru lectura lungă. Scriptul actualizat a fost executat pe Windows, iar utilizatorul a confirmat că pronunția românească este corectă și că audio se aude bine.
+**Verificări finale Etapa 1:** utilizatorul a confirmat că pronunția românească este corectă și că audio se aude bine. Fișierul `test-script-corectat.wav` a fost verificat: 40,83 secunde, 22.050 Hz, mono, 16 biți.
 
-**Rămas:** verificarea metadatelor tehnice ale fișierului WAV (durată, rată de eșantionare și canale). Etapa 1 va fi închisă după această verificare.
+**Generator:** `scripts/generate.ps1` folosește `--input-file` și `--output-file`, evitând transmiterea textului prin conducta PowerShell. Verifică mediul Python, modelul, configurația, executabilul Piper, textul de intrare și fișierul WAV rezultat.
