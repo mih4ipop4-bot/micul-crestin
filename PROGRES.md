@@ -19,7 +19,7 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Crearea validatorului Python pentru manifest și fișierele asociate
 - [x] Rularea cu succes a validatorului în mediul Windows al proiectului
 - [x] Crearea validatorului UTF-8 pentru fișierele text din manifest
-- [ ] Rularea validatorului de texte în mediul Windows al proiectului
+- [x] Rularea cu succes a validatorului de texte în Windows (manifest gol: 0 fișiere, 0 avertismente)
 - [ ] Verificarea textelor reale, a diacriticelor și a provenienței/licențelor
 - [ ] Adăugarea primelor materiale reale după verificarea surselor și a drepturilor de utilizare
 
@@ -38,7 +38,7 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 
 **Etapa 1 — FINALIZATĂ.**
 
-**Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și validatorul manifestului sunt pregătite. A fost adăugat și `scripts/validate_texts.py`, care verifică existența și codarea UTF-8 a textelor, conținutul gol, caracterele de înlocuire/NUL și normalizarea Unicode NFC. Acest script nou este încă în așteptarea testului pe Windows; nu este bifat ca testat.
+**Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și ambii validatori sunt pregătiți. Validatorul manifestului și validatorul textelor au fost rulate cu succes în mediul Windows. Ultimul rezultat: `Verificare texte reușită: 0 fișier(e) UTF-8 citit(e), 0 avertisment(e).` Acest rezultat confirmă rularea corectă pe un catalog încă gol; nu reprezintă verificarea unor texte reale.
 
 Manifestul `audio/manifest.json` pornește intenționat cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`, iar validatorii în `scripts/validate_manifest.py` și `scripts/validate_texts.py`.
 
@@ -46,4 +46,4 @@ Manifestul `audio/manifest.json` pornește intenționat cu zero materiale, pentr
 
 **Generator:** `scripts/generate.ps1` folosește `--input-file` și `--output-file`, evitând transmiterea textului prin conducta PowerShell. Verifică mediul Python, modelul, configurația, executabilul Piper, textul de intrare și fișierul WAV rezultat.
 
-**Următorul pas imediat:** rularea noului validator de texte pe Windows, apoi verificarea surselor și licențelor pentru primele materiale reale.
+**Următorul pas imediat:** identificarea unui prim text-sursă cu drept de reutilizare clar, apoi verificarea conținutului și înregistrarea provenienței/licenței înainte de generarea audio.
