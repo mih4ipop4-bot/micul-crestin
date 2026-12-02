@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "micul-crestin-ortodox",
+  "title": "Micul Creștin Ortodox — Biblioteca audio",
+  "language": "ro-RO",
+  "default_voice": "ro_RO-liana-medium",
+  "audio_defaults": {
+    "format": "wav",
+    "sample_rate_hz": 22050,
+    "channels": 1,
+    "bit_depth": 16
+  },
+  "categories": [
+    "rugaciuni",
+    "povestiri",
+    "cateheza",
+    "indrumari",
+    "colinde",
+    "sunete"
+  ],
+  "statuses": [
+    "draft",
+    "generated",
+    "reviewed",
+    "approved"
+  ],
+  "materials": []
+}
