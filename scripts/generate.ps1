@@ -29,6 +29,14 @@ if (-not (Test-Path $Piper)) { throw "Executabilul Piper nu a fost găsit: $Pipe
 
 # Piper încarcă automat fișierul .onnx.json aflat lângă model.
 # Nu folosim --config: CLI-ul Piper documentează modelul și fișierul WAV ca argumente.
+# PowerShell 5.1 folosește implicit ASCII pentru pipe către programe native.
+# Forțăm UTF-8 fără BOM pentru ca ă, â, î, ș și ț să ajungă corect la Piper.
+$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+$OutputEncoding = $Utf8NoBom
+[Console]::OutputEncoding = $Utf8NoBom
+$env:PYTHONUTF8 = "1"
+$env:PYTHONIOENCODING = "utf-8"
+
 $Text | & $Piper --model $Model --output_file $OutputPath
 if ($LASTEXITCODE -ne 0) { throw "Piper a returnat codul de eroare $LASTEXITCODE" }
 if (-not (Test-Path $OutputPath)) { throw "Fișierul audio nu a fost creat." }
