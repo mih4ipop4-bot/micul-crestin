@@ -13,24 +13,27 @@ Textele sursă sunt păstrate în UTF-8. Fiecare material aprobat are un identif
 
 ## Catalog și manifest
 
-Catalogul aplicației este definit în `audio/manifest.json`, iar structura sa este verificată după `audio/manifest.schema.json`. Manifestul pornește intenționat cu lista `materials` goală: nu adăugăm materiale fictive sau neverificate.
+Catalogul aplicației este definit în `audio/manifest.json`, iar structura sa este descrisă în `audio/manifest.schema.json`. Manifestul pornește intenționat cu lista `materials` goală: nu adăugăm materiale fictive sau neverificate.
 
-Pentru fiecare material, manifestul va păstra:
-- identificator stabil și titlu;
-- categorie și limbă;
-- calea către text și fișierul audio;
-- vocea și caracteristicile tehnice audio;
-- starea de lucru;
-- sursa și licența;
-- informațiile de verificare și aprobare.
+Pentru fiecare material, manifestul va păstra identificatorul, titlul, categoria, limba, calea către text și audio, vocea, caracteristicile tehnice, starea, sursa, licența și informațiile de verificare.
+
+## Verificarea manifestului
+
+Din directorul principal al proiectului, cu Python 3.11:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\validate_manifest.py
+```
+
+Validatorul folosește numai biblioteca standard Python. Verifică structura de bază, identificatorii duplicați, categoriile, stările și existența fișierelor indicate. Pentru materialele `approved` solicită și datele audio, sursa, licența și data verificării.
 
 ## Convenția de denumire
 
 Folosiți nume simple, fără spații și fără diacritice în numele fișierelor. Păstrați diacriticele în conținut.
 
-Exemplu: `rugaciuni/rugaciunea_de_dimineata.txt`
+Exemplu: `texts/rugaciuni/rugaciunea_de_dimineata.txt`
 
-Fișierul audio asociat va păstra același identificator: `rugaciunea_de_dimineata.wav`.
+Fișierul audio asociat va păstra același identificator: `audio/files/rugaciunea_de_dimineata.wav`.
 
 ## Stările unui material
 
