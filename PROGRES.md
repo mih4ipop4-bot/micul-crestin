@@ -20,6 +20,7 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Rularea cu succes a validatorului în mediul Windows al proiectului
 - [x] Crearea validatorului UTF-8 pentru fișierele text din manifest
 - [x] Rularea cu succes a validatorului de texte în Windows (manifest gol: 0 fișiere, 0 avertismente)
+- [x] Documentarea regulilor de verificare a surselor și licențelor în `texts/SOURCES.md`
 - [ ] Verificarea textelor reale, a diacriticelor și a provenienței/licențelor
 - [ ] Adăugarea primelor materiale reale după verificarea surselor și a drepturilor de utilizare
 
@@ -39,6 +40,8 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 **Etapa 1 — FINALIZATĂ.**
 
 **Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și ambii validatori sunt pregătiți. Validatorul manifestului și validatorul textelor au fost rulate cu succes în mediul Windows. Ultimul rezultat: `Verificare texte reușită: 0 fișier(e) UTF-8 citit(e), 0 avertisment(e).` Acest rezultat confirmă rularea corectă pe un catalog încă gol; nu reprezintă verificarea unor texte reale.
+
+Am adăugat `texts/SOURCES.md`, registrul care descrie ce informații despre autor, traducător, ediție, sursă, licență și permisiuni trebuie verificate înainte de includerea unui material. `texts/README.md` trimite acum la acest registru. Niciun text nu a fost declarat liber de drepturi fără dovezi.
 
 Manifestul `audio/manifest.json` pornește intenționat cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`, iar validatorii în `scripts/validate_manifest.py` și `scripts/validate_texts.py`.
 
