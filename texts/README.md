@@ -37,6 +37,10 @@ Rulați separat:
 
 Validatorul parcurge fișierele `text_file` declarate în manifest și verifică dacă există, pot fi decodate strict ca UTF-8 și nu sunt goale sau conțin caractere corupte (U+FFFD) ori NUL. Semnalează și textele care nu sunt normalizate Unicode NFC. Avertismentele trebuie revizuite înainte de generarea audio; validatorul nu certifică ortodoxia, corectitudinea editorială sau drepturile de autor ale textului.
 
+## Surse și drepturi de utilizare
+
+Înainte de a introduce un material, documentați sursa exactă, autorul/traducătorul, ediția, licența sau permisiunea și dreptul de a distribui și versiunea audio. Consultați [registrul surselor și al drepturilor](SOURCES.md). Nu presupuneți că o traducere românească este liberă de drepturi doar pentru că textul original este vechi.
+
 ## Convenția de denumire
 
 Folosiți nume simple, fără spații și fără diacritice în numele fișierelor. Păstrați diacriticele în conținut.
