@@ -54,6 +54,20 @@ Dacă licența nu este clară, materialul rămâne în afara manifestului public
 
 Declarația Library of Congress este utilă pentru statutul exemplarului în contextul colecției SUA, dar nu stabilește singură statutul juridic al fiecărui text în România/UE. Înainte de extragerea și folosirea unui pasaj trebuie identificate autorul/traducătorul textului respectiv, pagina exactă și eventualele drepturi distincte, iar durata de protecție trebuie verificată pentru jurisdicția în care va fi distribuită aplicația. Nu am copiat încă niciun pasaj în biblioteca proiectului.
 
+## Material introdus ca draft — drepturi neconfirmate
+
+### „Tatăl nostru”
+
+- Identificator: `tatal_nostru`.
+- Text: `texts/rugaciuni/tatal_nostru.txt`.
+- Referință biblică: Matei 6:9–13.
+- Referință comparativă pentru forma ortodoxă românească: https://ro.orthodoxwiki.org/Tatăl_nostru
+- Statut: `draft`.
+- Licență: neverificată; nu se distribuie ca material aprobat până la clarificarea drepturilor asupra formulării românești.
+- Audio: încă negenerat.
+
+Textul a fost introdus la cererea utilizatorului pentru pregătirea catalogului. Referința online este folosită pentru verificarea formei liturgice, nu ca dovadă de licență.
+
 ## Registrul materialelor aprobate
 
 Momentan nu există materiale-sursă aprobate. Nu adăugați intrări demonstrative sau licențe presupuse. Înregistrările concrete se vor adăuga aici după verificarea fiecărui material.
