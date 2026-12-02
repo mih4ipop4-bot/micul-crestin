@@ -17,7 +17,7 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Crearea manifestului JSON inițial al bibliotecii
 - [x] Definirea schemei JSON pentru validarea manifestului
 - [x] Crearea validatorului Python pentru manifest și fișierele asociate
-- [ ] Rularea validatorului în mediul Windows al proiectului
+- [x] Rularea cu succes a validatorului în mediul Windows al proiectului
 - [ ] Verificarea textelor reale, a diacriticelor și a provenienței/licențelor
 - [ ] Adăugarea primelor materiale reale după verificarea surselor și a drepturilor de utilizare
 
@@ -35,10 +35,10 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 ## Starea curentă
 **Etapa 1 — FINALIZATĂ.**
 
-**Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și validatorul Python sunt pregătite. Manifestul `audio/manifest.json` pornește cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`, iar verificarea automată în `scripts/validate_manifest.py`.
+**Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și validatorul Python sunt pregătite. Validatorul a fost rulat cu succes pe Windows: `Manifest valid: 0 material(e), 0 identificator(i) unic(i).` Manifestul `audio/manifest.json` pornește cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`, iar verificarea automată în `scripts/validate_manifest.py`.
 
 **Verificări finale Etapa 1:** utilizatorul a confirmat că pronunția românească este corectă și că audio se aude bine. Fișierul `test-script-corectat.wav` a fost verificat: 40,83 secunde, 22.050 Hz, mono, 16 biți.
 
 **Generator:** `scripts/generate.ps1` folosește `--input-file` și `--output-file`, evitând transmiterea textului prin conducta PowerShell. Verifică mediul Python, modelul, configurația, executabilul Piper, textul de intrare și fișierul WAV rezultat.
 
-**Următorul pas imediat:** descarcă versiunea actualizată a repository-ului pe Windows, rulează `validate_manifest.py` și trimite rezultatul. După aceea începem inventarierea textelor sursă care pot fi utilizate legal.
+**Următorul pas imediat:** inventarierea textelor sursă care pot fi utilizate legal, verificarea diacriticelor și documentarea sursei/licenței înainte de adăugarea în manifest.
