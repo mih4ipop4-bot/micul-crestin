@@ -22,9 +22,11 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Rularea cu succes a validatorului de texte în Windows (manifest gol: 0 fișiere, 0 avertismente)
 - [x] Documentarea regulilor de verificare a surselor și licențelor în `texts/SOURCES.md`
 - [x] Identificarea unei surse istorice candidate și înregistrarea ei cu statut neaprobat
-- [ ] Verificarea textelor reale, a diacriticelor și a provenienței/licențelor
-- [ ] Confirmarea statutului juridic în România/UE pentru primul pasaj ales
-- [ ] Adăugarea primelor materiale reale după verificarea surselor și a drepturilor de utilizare
+- [x] Adăugarea rugăciunii „Tatăl nostru” ca fișier text și intrare `draft` în manifest
+- [ ] Verificarea textului exact, a diacriticelor și a provenienței/licenței
+- [ ] Confirmarea statutului juridic în România/UE pentru formularea românească
+- [ ] Generarea și verificarea fișierului audio
+- [ ] Aprobarea materialului pentru distribuire
 
 ## Etapa 3 — Calitatea audio
 - [x] Testarea pronunției diacriticelor românești cu vocea Liana
@@ -41,14 +43,14 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 
 **Etapa 1 — FINALIZATĂ.**
 
-**Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și ambii validatori sunt pregătiți. Validatorul manifestului și validatorul textelor au fost rulate cu succes în mediul Windows. Ultimul rezultat: `Verificare texte reușită: 0 fișier(e) UTF-8 citit(e), 0 avertisment(e).` Acest rezultat confirmă rularea corectă pe un catalog încă gol; nu reprezintă verificarea unor texte reale.
+**Etapa 2 — ÎN LUCRU:** infrastructura de catalog și validare este pregătită. Rugăciunea „Tatăl nostru” a fost adăugată în `texts/rugaciuni/tatal_nostru.txt` și în `audio/manifest.json` cu statutul `draft`. Referința folosită pentru forma ortodoxă românească este consemnată în `texts/SOURCES.md`. Drepturile asupra formulării românești nu sunt încă verificate; materialul nu este aprobat pentru distribuire și nu are încă fișier audio.
 
-Am adăugat `texts/SOURCES.md`, registrul care descrie verificările de autor, traducător, ediție, sursă, licență și permisiuni. Am înregistrat ca sursă candidat cartea `Cantorul și Apostolul creștin` (Detroit, 1918), catalogată și digitizată de Library of Congress. Biblioteca declară cartea în domeniul public pentru colecția sa, dar acest lucru nu confirmă automat statutul fiecărui text în România/UE. Sursa este marcată explicit **NEAPROBATĂ**; nu am copiat pasaje și nu am adăugat materiale în manifest.
+Cartea `Cantorul și Apostolul creștin` (Detroit, 1918) rămâne o sursă istorică doar candidată, neaprobată pentru utilizare.
 
-Manifestul `audio/manifest.json` pornește intenționat cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`, iar validatorii în `scripts/validate_manifest.py` și `scripts/validate_texts.py`.
+Manifestul și validatorii sunt pregătiți. Testul anterior al validatorului de texte a fost făcut pe manifest gol și nu trebuie confundat cu verificarea textului nou introdus; următoarea verificare locală va rula validatorii pe această intrare reală.
 
 **Verificări finale Etapa 1:** utilizatorul a confirmat că pronunția românească este corectă și că audio se aude bine. Fișierul `test-script-corectat.wav` a fost verificat: 40,83 secunde, 22.050 Hz, mono, 16 biți.
 
 **Generator:** `scripts/generate.ps1` folosește `--input-file` și `--output-file`, evitând transmiterea textului prin conducta PowerShell. Verifică mediul Python, modelul, configurația, executabilul Piper, textul de intrare și fișierul WAV rezultat.
 
-**Următorul pas imediat:** verificarea conținutului și a statutului juridic al unui pasaj concret din sursa candidat, înainte de transcrierea în fișier și generarea audio.
+**Următorul pas imediat:** verificarea manifestului și a textului pe calculatorul Windows, apoi generarea fișierului WAV pentru „Tatăl nostru” și ascultarea lui.
