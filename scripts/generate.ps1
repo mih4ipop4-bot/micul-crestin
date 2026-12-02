@@ -13,7 +13,8 @@ $Model = Join-Path $Root "models\ro_RO-liana-medium\ro_RO-liana-medium.onnx"
 $Config = "$Model.json"
 
 if (-not (Test-Path $Python)) { throw "Lipsește mediul Python. Rulează mai întâi .\scripts\setup.ps1" }
-if (-not (Test-Path $Model) -or -not (Test-Path $Config)) { throw "Lipsește modelul Liana. Rulează mai întâi .\scripts\setup.ps1" }
+if (-not (Test-Path $Model)) { throw "Lipsește modelul Liana. Rulează mai întâi .\scripts\setup.ps1" }
+if (-not (Test-Path $Config)) { throw "Lipsește configurația modelului: $Config. Rulează din nou .\scripts\setup.ps1" }
 
 $InputPath = [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $InputFile))
 $OutputPath = [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $OutputFile))
@@ -24,9 +25,13 @@ if ([string]::IsNullOrWhiteSpace($Text)) { throw "Fișierul text este gol." }
 
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $OutputPath) | Out-Null
 $Piper = Join-Path $Root ".venv\Scripts\piper.exe"
+if (-not (Test-Path $Piper)) { throw "Executabilul Piper nu a fost găsit: $Piper. Rulează din nou setup.ps1." }
 
-$Text | & $Piper --model $Model --config $Config --output_file $OutputPath
+# Piper încarcă automat fișierul .onnx.json aflat lângă model.
+# Nu folosim --config: CLI-ul Piper documentează modelul și fișierul WAV ca argumente.
+$Text | & $Piper --model $Model --output_file $OutputPath
 if ($LASTEXITCODE -ne 0) { throw "Piper a returnat codul de eroare $LASTEXITCODE" }
 if (-not (Test-Path $OutputPath)) { throw "Fișierul audio nu a fost creat." }
+if ((Get-Item $OutputPath).Length -le 44) { throw "Fișierul audio este gol sau incomplet." }
 
 Write-Host "Audio generat: $OutputPath" -ForegroundColor Green
