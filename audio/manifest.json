@@ -24,5 +24,16 @@
     "reviewed",
     "approved"
   ],
-  "materials": []
+  "materials": [
+    {
+      "id": "tatal_nostru",
+      "title": "Tatăl nostru",
+      "category": "rugaciuni",
+      "language": "ro-RO",
+      "text_file": "texts/rugaciuni/tatal_nostru.txt",
+      "status": "draft",
+      "source": "Text de lucru pentru rugăciunea domnească, Matei 6:9-13; formă ortodoxă românească de referință: https://ro.orthodoxwiki.org/Tatăl_nostru",
+      "license": "NEVERIFICAT — utilizare/distribuire blocată până la clarificarea drepturilor asupra formulării românești"
+    }
+  ]
 }
