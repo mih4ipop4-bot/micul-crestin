@@ -14,7 +14,10 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 ## Etapa 2 — Organizarea conținutului educativ
 - [x] Stabilirea categoriilor de texte
 - [x] Stabilirea formatului comun pentru metadatele fiecărui material
-- [ ] Verificarea textelor și a diacriticelor românești
+- [x] Crearea manifestului JSON inițial al bibliotecii
+- [x] Definirea schemei JSON pentru validarea manifestului
+- [ ] Verificarea textelor reale, a diacriticelor și a provenienței/licențelor
+- [ ] Adăugarea primelor materiale reale după verificarea surselor și a drepturilor de utilizare
 
 ## Etapa 3 — Calitatea audio
 - [x] Testarea pronunției diacriticelor românești cu vocea Liana
@@ -23,19 +26,19 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Confirmarea redării corecte a fișierului generat prin `generate.ps1`
 
 ## Etapa 4 — Pregătirea integrării Android
-- [ ] Definirea structurii de export și a numelor fișierelor
-- [ ] Pregătirea manifestului audio pentru aplicația Android
+- [ ] Definirea structurii finale de export și a numelor fișierelor
+- [ ] Integrarea citirii manifestului în aplicația Android
 - [ ] Verificarea licențelor modelului și ale materialelor înainte de distribuire
 
 ## Starea curentă
 **Etapa 1 — FINALIZATĂ.**
 
-**Etapa 2 — ÎN LUCRU:** categoriile și formatul metadatelor au fost definite în `texts/README.md`. Urmează verificarea textelor reale, a diacriticelor și a provenienței/licențelor.
+**Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul și schema de validare sunt definite. Manifestul `audio/manifest.json` este valid JSON și pornește cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`.
 
 **Categorii stabilite:** `rugaciuni/`, `povestiri/`, `cateheza/`, `indrumari/`, `colinde/` și `sunete/` (efectele sonore au flux separat).
-
-**Metadate stabilite:** identificator, titlu, categorie, limbă, fișier text, fișier audio, voce, format, frecvență, canale, stare, sursă și licență.
 
 **Verificări finale Etapa 1:** utilizatorul a confirmat că pronunția românească este corectă și că audio se aude bine. Fișierul `test-script-corectat.wav` a fost verificat: 40,83 secunde, 22.050 Hz, mono, 16 biți.
 
 **Generator:** `scripts/generate.ps1` folosește `--input-file` și `--output-file`, evitând transmiterea textului prin conducta PowerShell. Verifică mediul Python, modelul, configurația, executabilul Piper, textul de intrare și fișierul WAV rezultat.
+
+**Următorul pas:** inventarierea și verificarea textelor care vor intra în bibliotecă, apoi adăugarea lor în manifest doar cu sursa și licența documentate.
