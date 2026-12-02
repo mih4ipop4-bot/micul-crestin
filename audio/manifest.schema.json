@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mih4ipop4-bot/micul-crestin/blob/main/audio/manifest.schema.json",
+  "title": "Micul Creștin Ortodox Audio Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "title",
+    "language",
+    "default_voice",
+    "audio_defaults",
+    "categories",
+    "statuses",
+    "materials"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "catalog_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}-[A-Z]{2}$"
+    },
+    "default_voice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audio_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "sample_rate_hz", "channels", "bit_depth"],
+      "properties": {
+        "format": { "type": "string", "enum": ["wav", "mp3", "flac", "ogg"] },
+        "sample_rate_hz": { "type": "integer", "minimum": 8000 },
+        "channels": { "type": "integer", "enum": [1, 2] },
+        "bit_depth": { "type": "integer", "enum": [8, 16, 24, 32] }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "statuses": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["draft", "generated", "reviewed", "approved"] },
+      "uniqueItems": true
+    },
+    "materials": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/material" }
+    }
+  },
+  "$defs": {
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "category", "language", "text_file", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "category": { "type": "string" },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}-[A-Z]{2}$"
+        },
+        "text_file": { "type": "string", "minLength": 1 },
+        "audio_file": { "type": ["string", "null"] },
+        "voice": { "type": "string" },
+        "audio_format": { "type": "string", "enum": ["wav", "mp3", "flac", "ogg"] },
+        "sample_rate_hz": { "type": "integer", "minimum": 8000 },
+        "channels": { "type": "integer", "enum": [1, 2] },
+        "bit_depth": { "type": "integer", "enum": [8, 16, 24, 32] },
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "status": { "type": "string", "enum": ["draft", "generated", "reviewed", "approved"] },
+        "source": { "type": "string" },
+        "license": { "type": "string" },
+        "reviewed_by": { "type": "string" },
+        "reviewed_at": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "approved" } }, "required": ["status"] },
+          "then": {
+            "required": ["audio_file", "voice", "audio_format", "sample_rate_hz", "channels", "bit_depth", "duration_seconds", "source", "license", "reviewed_at"]
+          }
+        }
+      ]
+    }
+  }
+}
