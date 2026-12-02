@@ -4,19 +4,38 @@
   "title": "Micul Creștin Ortodox — Biblioteca audio",
   "language": "ro-RO",
   "default_voice": "ro_RO-liana-medium",
-  "audio_defaults": {"format": "wav", "sample_rate_hz": 22050, "channels": 1, "bit_depth": 16},
-  "categories": ["rugaciuni", "povestiri", "cateheza", "indrumari", "colinde", "sunete"],
-  "statuses": ["draft", "generated", "reviewed", "approved"],
-  "materials": [{
-    "id": "tatal_nostru",
-    "title": "Tatăl nostru",
-    "category": "rugaciuni",
-    "language": "ro-RO",
-    "text_file": "texts/rugaciuni/tatal_nostru.txt",
-    "voice": "ro_RO-liana-high",
-    "status": "draft",
-    "source": "Text de lucru pentru rugăciunea domnească, Matei 6:9-13; formă ortodoxă românească de referință: https://ro.orthodoxwiki.org/Tatăl_nostru",
-    "license": "NEVERIFICAT — utilizare/distribuire blocată până la clarificarea drepturilor asupra formulării românești",
-    "notes": "Profil vocal ales și ascultat de utilizator: Liana High. Setări de probă pentru rostire solemnă: --length-scale 1.30 --sentence-silence 0.8. Fișierul audio trebuie verificat și înregistrat în manifest înainte de schimbarea stării."
-  }]
+  "audio_defaults": {
+    "format": "wav",
+    "sample_rate_hz": 22050,
+    "channels": 1,
+    "bit_depth": 16
+  },
+  "categories": [
+    "rugaciuni",
+    "povestiri",
+    "cateheza",
+    "indrumari",
+    "colinde",
+    "sunete"
+  ],
+  "statuses": [
+    "draft",
+    "generated",
+    "reviewed",
+    "approved"
+  ],
+  "materials": [
+    {
+      "id": "tatal_nostru",
+      "title": "Tatăl nostru",
+      "category": "rugaciuni",
+      "language": "ro-RO",
+      "text_file": "texts/rugaciuni/tatal_nostru.txt",
+      "voice": "ro_RO-liana-high",
+      "status": "draft",
+      "source": "Text de lucru pentru rugăciunea domnească, Matei 6:9-13; formă ortodoxă românească de referință: https://ro.orthodoxwiki.org/Tatăl_nostru",
+      "license": "NEVERIFICAT — utilizare/distribuire blocată până la clarificarea drepturilor asupra formulării românești",
+      "notes": "Profil vocal ales și ascultat de utilizator: Liana High. Fișier generat local: audio/files/tatal_nostru.wav; durată 35.25 secunde; WAV PCM, 22050 Hz, mono, 16-bit. Setări: --length-scale 1.30 --sentence-silence 0.8. Fișierul nu este încă arhivat în repository; statusul rămâne draft până la arhivare și clarificarea drepturilor asupra formulării românești."
+    }
+  ]
 }
