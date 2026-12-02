@@ -22,10 +22,20 @@ Pentru fiecare material, manifestul va păstra identificatorul, titlul, categori
 Din directorul principal al proiectului, cu Python 3.11:
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\validate_manifest.py
+.\\.venv\\Scripts\\python.exe .\\scripts\\validate_manifest.py
 ```
 
 Validatorul folosește numai biblioteca standard Python. Verifică structura de bază, identificatorii duplicați, categoriile, stările și existența fișierelor indicate. Pentru materialele `approved` solicită și datele audio, sursa, licența și data verificării.
+
+## Verificarea textelor și a codării
+
+Rulați separat:
+
+```powershell
+.\\.venv\\Scripts\\python.exe .\\scripts\\validate_texts.py
+```
+
+Validatorul parcurge fișierele `text_file` declarate în manifest și verifică dacă există, pot fi decodate strict ca UTF-8 și nu sunt goale sau conțin caractere corupte (U+FFFD) ori NUL. Semnalează și textele care nu sunt normalizate Unicode NFC. Avertismentele trebuie revizuite înainte de generarea audio; validatorul nu certifică ortodoxia, corectitudinea editorială sau drepturile de autor ale textului.
 
 ## Convenția de denumire
 
