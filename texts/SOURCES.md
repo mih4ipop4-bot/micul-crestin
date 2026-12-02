@@ -38,6 +38,22 @@ Un material poate fi adăugat în manifest ca `draft` numai dacă textul și sur
 
 Dacă licența nu este clară, materialul rămâne în afara manifestului publicabil până la obținerea permisiunii sau găsirea unei versiuni reutilizabile.
 
-## Registrul materialelor
+## Sursă candidat — neaprobată pentru utilizare
+
+### „Cantorul și Apostolul creștin” (Detroit, 1918)
+
+- Instituție digitalizatoare: Library of Congress (SUA).
+- Autorități/contribuitori enumerați în catalog: Orthodox Eastern Church, Cornel Foltuțiu și Romanian Orthodox Episcopate of America.
+- Limbă: română.
+- Descriere bibliografică: carte liturgică, 592 de pagini, publicată în Detroit în 1918.
+- Fișă catalog: https://www.loc.gov/item/2014389204/
+- Exemplu de pagină scanată: https://www.loc.gov/resource/gdcmassbookdig.cantorulsiaposto00orth/?sp=182&st=image
+- Declarația Library of Congress: cărțile din colecția digitizată sunt în domeniul public și gratuite pentru utilizare și reutilizare în condițiile instituției.
+
+**Statut în proiect: CANDIDAT — NU ESTE APROBAT.**
+
+Declarația Library of Congress este utilă pentru statutul exemplarului în contextul colecției SUA, dar nu stabilește singură statutul juridic al fiecărui text în România/UE. Înainte de extragerea și folosirea unui pasaj trebuie identificate autorul/traducătorul textului respectiv, pagina exactă și eventualele drepturi distincte, iar durata de protecție trebuie verificată pentru jurisdicția în care va fi distribuită aplicația. Nu am copiat încă niciun pasaj în biblioteca proiectului.
+
+## Registrul materialelor aprobate
 
 Momentan nu există materiale-sursă aprobate. Nu adăugați intrări demonstrative sau licențe presupuse. Înregistrările concrete se vor adăuga aici după verificarea fiecărui material.
