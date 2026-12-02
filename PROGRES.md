@@ -18,6 +18,8 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Definirea schemei JSON pentru validarea manifestului
 - [x] Crearea validatorului Python pentru manifest și fișierele asociate
 - [x] Rularea cu succes a validatorului în mediul Windows al proiectului
+- [x] Crearea validatorului UTF-8 pentru fișierele text din manifest
+- [ ] Rularea validatorului de texte în mediul Windows al proiectului
 - [ ] Verificarea textelor reale, a diacriticelor și a provenienței/licențelor
 - [ ] Adăugarea primelor materiale reale după verificarea surselor și a drepturilor de utilizare
 
@@ -33,12 +35,15 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [ ] Verificarea licențelor modelului și ale materialelor înainte de distribuire
 
 ## Starea curentă
+
 **Etapa 1 — FINALIZATĂ.**
 
-**Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și validatorul Python sunt pregătite. Validatorul a fost rulat cu succes pe Windows: `Manifest valid: 0 material(e), 0 identificator(i) unic(i).` Manifestul `audio/manifest.json` pornește cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`, iar verificarea automată în `scripts/validate_manifest.py`.
+**Etapa 2 — ÎN LUCRU:** categoriile, metadatele, manifestul, schema JSON și validatorul manifestului sunt pregătite. A fost adăugat și `scripts/validate_texts.py`, care verifică existența și codarea UTF-8 a textelor, conținutul gol, caracterele de înlocuire/NUL și normalizarea Unicode NFC. Acest script nou este încă în așteptarea testului pe Windows; nu este bifat ca testat.
+
+Manifestul `audio/manifest.json` pornește intenționat cu zero materiale, pentru a nu declara drept aprobate texte sau înregistrări inexistente. Schema se află în `audio/manifest.schema.json`, iar validatorii în `scripts/validate_manifest.py` și `scripts/validate_texts.py`.
 
 **Verificări finale Etapa 1:** utilizatorul a confirmat că pronunția românească este corectă și că audio se aude bine. Fișierul `test-script-corectat.wav` a fost verificat: 40,83 secunde, 22.050 Hz, mono, 16 biți.
 
 **Generator:** `scripts/generate.ps1` folosește `--input-file` și `--output-file`, evitând transmiterea textului prin conducta PowerShell. Verifică mediul Python, modelul, configurația, executabilul Piper, textul de intrare și fișierul WAV rezultat.
 
-**Următorul pas imediat:** inventarierea textelor sursă care pot fi utilizate legal, verificarea diacriticelor și documentarea sursei/licenței înainte de adăugarea în manifest.
+**Următorul pas imediat:** rularea noului validator de texte pe Windows, apoi verificarea surselor și licențelor pentru primele materiale reale.
