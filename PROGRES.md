@@ -12,8 +12,8 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 - [x] Confirmarea auditivă a pronunției și redării corecte
 
 ## Etapa 2 — Organizarea conținutului educativ
-- [ ] Stabilirea categoriilor de texte (rugăciuni, povestiri, lecții, cântece)
-- [ ] Stabilirea formatului comun pentru metadatele fiecărui material
+- [x] Stabilirea categoriilor de texte
+- [x] Stabilirea formatului comun pentru metadatele fiecărui material
 - [ ] Verificarea textelor și a diacriticelor românești
 
 ## Etapa 3 — Calitatea audio
@@ -30,7 +30,11 @@ Acest fișier urmărește etapele proiectului. O etapă este bifată numai după
 ## Starea curentă
 **Etapa 1 — FINALIZATĂ.**
 
-**Etapa următoare:** Etapa 2 — organizarea conținutului educativ. Depozitul are în prezent texte de test și un director `texts/`; materialele reale vor fi organizate pe categorii, apoi vor primi metadate consecvente.
+**Etapa 2 — ÎN LUCRU:** categoriile și formatul metadatelor au fost definite în `texts/README.md`. Urmează verificarea textelor reale, a diacriticelor și a provenienței/licențelor.
+
+**Categorii stabilite:** `rugaciuni/`, `povestiri/`, `cateheza/`, `indrumari/`, `colinde/` și `sunete/` (efectele sonore au flux separat).
+
+**Metadate stabilite:** identificator, titlu, categorie, limbă, fișier text, fișier audio, voce, format, frecvență, canale, stare, sursă și licență.
 
 **Verificări finale Etapa 1:** utilizatorul a confirmat că pronunția românească este corectă și că audio se aude bine. Fișierul `test-script-corectat.wav` a fost verificat: 40,83 secunde, 22.050 Hz, mono, 16 biți.
 
