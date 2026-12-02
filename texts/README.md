@@ -11,6 +11,19 @@ Textele sursă sunt păstrate în UTF-8. Fiecare material aprobat are un identif
 - `colinde/` — colinde și texte de sezon numai dacă avem drepturi de utilizare sau sunt în domeniul public.
 - `sunete/` — efecte sonore; acestea au un flux separat de generarea vocii.
 
+## Catalog și manifest
+
+Catalogul aplicației este definit în `audio/manifest.json`, iar structura sa este verificată după `audio/manifest.schema.json`. Manifestul pornește intenționat cu lista `materials` goală: nu adăugăm materiale fictive sau neverificate.
+
+Pentru fiecare material, manifestul va păstra:
+- identificator stabil și titlu;
+- categorie și limbă;
+- calea către text și fișierul audio;
+- vocea și caracteristicile tehnice audio;
+- starea de lucru;
+- sursa și licența;
+- informațiile de verificare și aprobare.
+
 ## Convenția de denumire
 
 Folosiți nume simple, fără spații și fără diacritice în numele fișierelor. Păstrați diacriticele în conținut.
@@ -19,29 +32,12 @@ Exemplu: `rugaciuni/rugaciunea_de_dimineata.txt`
 
 Fișierul audio asociat va păstra același identificator: `rugaciunea_de_dimineata.wav`.
 
-## Metadate comune
+## Stările unui material
 
-Manifestul bibliotecii va conține câte un obiect pentru fiecare material:
-
-```json
-{
-  "id": "rugaciunea_de_dimineata",
-  "title": "Rugăciunea de dimineață",
-  "category": "rugaciuni",
-  "language": "ro-RO",
-  "text_file": "rugaciuni/rugaciunea_de_dimineata.txt",
-  "audio_file": "rugaciunea_de_dimineata.wav",
-  "voice": "ro_RO-liana-medium",
-  "audio_format": "wav",
-  "sample_rate_hz": 22050,
-  "channels": 1,
-  "status": "draft",
-  "source": "",
-  "license": ""
-}
-```
-
-Câmpurile `source` și `license` trebuie completate pentru fiecare material înainte de distribuire. Starea unui material poate fi `draft`, `generated`, `reviewed` sau `approved`. Numai materialele ascultate și verificate pot ajunge la `approved`.
+- `draft` — text introdus, încă neverificat.
+- `generated` — audio generat, încă neascultat/aprobat.
+- `reviewed` — textul și audio au fost verificate.
+- `approved` — materialul este verificat, are sursa/licența documentate și poate fi pregătit pentru distribuire.
 
 ## Reguli de validare
 
